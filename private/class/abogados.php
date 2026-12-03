@@ -1,6 +1,6 @@
 <?php
 
-
+require_once __DIR__ . '/clientes.php';
 require_once __DIR__ . "/persona.php";
 
     class Abogados extends Persona{
@@ -13,9 +13,6 @@ require_once __DIR__ . "/persona.php";
             $this->listaCliente = $listaCliente;
 
         }
-
-            // Obtener dátos
-        public function getObtenerListaTareas() { return $this->listaCliente; }
 
         // Métodos
 
@@ -38,13 +35,18 @@ require_once __DIR__ . "/persona.php";
 
         public function setAñadirNuevoCliente($nombre = "", $apellidos = "", $correo = "", $telefono = "", $empresa = "", $dniNif = ""){
 
-            require_once __DIR__ . '/clientes.php';
+            
             // $stmt = $pdo -> prepare('INSERT INTO')
             // $nuevoCliente = new Usuarios();
             
             // array_push($this->listaCliente, $lista); 
             
             
+        }
+
+        public function getFechaHoy(){
+            $fechaHoy = date('d-m-Y');
+            return $fechaHoy;
         }
 
     }

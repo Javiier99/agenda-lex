@@ -15,17 +15,7 @@ html{
     src: url(../src/font/PlayfairDisplay-VariableFont_wght.ttf);
 }
 
-.hidden{
-    display: none !important;
-}
 
-.error{
-    color: red !important;
-}
-
-.errorLi{
-    text-align: start;
-}
 
 :root{
     /* Colores */
@@ -46,12 +36,17 @@ html{
     --color-textos-tenue :  #64748B; /* Solo sobre blanco */
     --color-negro :  #030303; 
     --color-transparente: #ffffff00; 
+    --rojo: #971717;
+    --rojo-texto: #cc1818;
+    --verde-texto: #70bd18;
+    --verde: #467412;
 
     /* Tipografía */
     --size-header-h1: 3rem;
     --size-header-h2: 2.5rem;
     --size-header-h3: 2rem;
     --size-parrafo: 1.6rem;
+    --size-table: 1.4rem;
 
     /* Familia Tipográfica */
     --font-family-header: "Playfair Display";
@@ -84,7 +79,7 @@ label{
     font-size: var(--size-parrafo);
 }
 
-input{
+input, textarea, select{
     border-radius: 1rem;
     border: var(--color-borde) 0.2rem solid;
     padding: 0.8rem;
@@ -160,3 +155,27 @@ a:hover{
 }
 
 
+.hidden{
+    display: none !important;
+}
+
+.error{
+    color: red !important;
+}
+
+.textoRojo{
+    color: red;
+    text-align: center;
+    cursor: pointer;
+}
+
+.errorLi{
+    text-align: start;
+}
+
+.background{
+    background-color: var(--color-blanco-Superficie);
+    padding: 2rem;
+    box-shadow: 0 12px 32px rgba(11, 27, 43, 0.1);
+    border-radius: 2rem;
+}

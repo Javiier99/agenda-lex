@@ -1,37 +1,10 @@
-
-<?php
-
-
-    session_start();
-
-    $correoUsuario = '';
-    $errorUsuario = '';
-
-    if(isset($_SESSION['intento-inicio-sesion'])){
-        $correoUsuario = $_SESSION['intento-inicio-sesion'][0];
-        $errorUsuario = $_SESSION['intento-inicio-sesion'][1];
-    }
-
-    if(isset($_SESSION['iniciada'])){
-        // * Ocultado por el momento hasta terminar toda la página
-        // header('Location: ./public/pages/private/dashboard.php');
-        // exit();
-    }
-
-?>
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proyecto Fin de Formación</title>
-    <link rel="stylesheet" href="./public/css/main.css">
+    <link rel="stylesheet" href="/agenda-lex/public/css/main.css">
 </head>
 <body>
 
@@ -78,8 +51,8 @@
                 
                 <div class="index-main-section1-div2-div">
                     <h3>Inicia sesión en nuestra web</h3>
-                    <p class="index-main-section1-div2-div--p"><?php if(isset($_SESSION['registro-abogado'])){ echo $_SESSION['registro-abogado']; unset($_SESSION['registro-abogado']); }?></p>
-                    <form action="./private/procesos/verificacion/verificar_inicio_sesion.php" method="POST" class="index-main-section1-div2-div-form">
+                    <p class="index-main-section1-div2-div--p"><?php  echo $texto  ; ?></p>
+                    <form action="../../../private/controlador/inicio_registro_controller.php" method="POST" class="index-main-section1-div2-div-form">
                         <div class="index-main-section1-div2-div-form-div1">
                             <label for="email">Correo Electrónico</label>
                             <input type="email" id="email" required name="email-inicio-sesion" value="<?php echo $correoUsuario; ?>">
@@ -108,27 +81,27 @@
                     <p>Empieza a gestionar tu despacho en minutos</p>
                     <!-- Registro -->
         
-                    <form action="./private/procesos/verificacion/verificar_registro_abogado.php" method="POST" class="index-main-section2-div-div-form" id="registro-abogado">
+                    <form action="../../../private/controlador/inicio_registro_controller.php" method="POST" class="index-main-section2-div-div-form" id="registro-abogado">
                         <div class="index-main-section2-div-div-form-div1">
                             <label for="nombre">Nombre</label>
-                            <input type="text" id="nombre-registro" placeholder="Nombre" require name="nombre-registros">
+                            <input type="text" id="nombre-registro" placeholder="Nombre" required name="nombre-registros">
                         </div>
                         <div class="index-main-section2-div-div-form-div1">
                             <label for="apellidos">Apellidos</label>
-                            <input type="text" id="apellidos-registro" placeholder="Apellidos" require name="apellidos-registros">
+                            <input type="text" id="apellidos-registro" placeholder="Apellidos" required name="apellidos-registros">
                         </div>
                         <div class="index-main-section2-div-div-form-div2">
                             <label for="email-registro">Correo Electrónico</label>
-                            <input type="email" id="email-registro" placeholder="nombre@despacho.com" require name="email-registros">
+                            <input type="email" id="email-registro" placeholder="nombre@despacho.com" required name="email-registros">
                         </div>
                         <div class="index-main-section2-div-div-form-div2">
                             <label for="telefono-registro">Télefono</label>
-                            <input type="number" id="telefono-registro" placeholder="Número de Telefono" require name="telefono-registro">
+                            <input type="number" id="telefono-registro" placeholder="Número de Telefono" required name="telefono-registro">
                         </div>
                         <div class="index-main-section2-div-div-form-div3">
                             <label for="email-registro">Contraseña</label>
-                            <input type="password" id="password-registro" placeholder="Escribe tu contraseña" require name="password-registro">
-                            <input type="password" id="password-registro-comprobar" placeholder="Repite tu contraseña" require name="password-registro-comprobacion">
+                            <input type="password" id="password-registro" placeholder="Escribe tu contraseña" required name="password-registro">
+                            <input type="password" id="password-registro-comprobar" placeholder="Repite tu contraseña" required name="password-registro-comprobacion">
                         </div>
                         <button type="submit" class="button-primario">Registrarse</button>
                         <div class="index-main-section2-div-div-form-div4">
@@ -185,7 +158,7 @@
     </main>
 
 
-    <script src="./public/js/login-registration/main.js"></script>
+    <script src="../../js/login-registration/main.js"></script>
 
 </body>
 </html>

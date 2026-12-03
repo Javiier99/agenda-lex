@@ -2,7 +2,7 @@
 
     require_once __DIR__ . '/persona.php';
 
-    class Usuarios extends Persona{
+    class Cliente extends Persona{
         protected int $id;
         protected string $empresa;
         protected string $dniNif;
