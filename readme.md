@@ -36,7 +36,7 @@ Prototipos de las pantallas que faltan por desarrollar:
 
 | Panel principal | Clientes |
 | --- | --- |
-| ![Prototipo del panel](doc/img-proyecto/img-idea/dashboard.png) | ![Prototipo de clientes](doc/img-proyecto/img-idea/pageClientes.png) |
+| ![Prototipo del panel](doc/img-proyecto/img-idea/dashboard.png) | ![Prototipo de clientes](doc/img-proyecto/img-idea/page-clientes.png) |
 | **Tareas** | **Inicio de sesión** |
 | ![Prototipo de tareas](doc/img-proyecto/img-idea/page_tareas.png) | ![Prototipo del inicio de sesión](doc/img-proyecto/img-idea/inicio.png) |
 
