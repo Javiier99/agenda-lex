@@ -15,6 +15,36 @@
 
         $objetoAbogado = new Abogados($idAbogado, $nombreAbogados, $apellidosAbogados, $correoAbogados, $telefonoAbogados);
         
+        
+        require_once __DIR__ . '/../../../private/controlador/abogado_controller.php';
+
+        $abogadoControl = new AbogadoController();
+        $listaClientes = $abogadoControl->obtenerClientesNoTerminados($idAbogado);
+        
+        
+        
+        // Filtro: ?cliente=ID en la URL (0 = todos)
+        $idClienteFiltro = (int) ($_GET['cliente'] ?? 0);
+
+        $listaTareas = $abogadoControl->obtenerTareasAbogado($idAbogado, $idClienteFiltro);
+
+        // Contadores
+        $hoy = date('Y-m-d');
+        $contHoy = $contPendientes = $contVencidas = $contCompletadas = 0;
+
+        foreach ($listaTareas as $tarea) {
+            if ($tarea['terminado_tareas'] == 1) {
+                $contCompletadas++;
+            } elseif ($tarea['fecha_tareas'] < $hoy) {
+                $contVencidas++;
+            } else {
+                $contPendientes++;
+                if ($tarea['fecha_tareas'] == $hoy) {
+                    $contHoy++;
+                }
+            }
+        }
+        $contTodas = count($listaTareas);
 
 
     }else{

@@ -9,30 +9,21 @@
         protected int $telefono;
 
         public function __construct($id, $nombre, $apellidos, $correo, $telefono){
-            $comprobaciones = $this->comprobarDatos($nombre, $apellidos, $correo, $telefono);
-            if($comprobaciones == true){
-                $this->id = $id;
-                $this->nombre = $this->nombre($nombre);
-                $this->apellidos = $this->apellido($apellidos);
-                $this->correo = $this->mail($correo);
-                $this->telefono = $this->phone($telefono);
-            }else{
-                throw new InvalidArgumentException("Algunos datos no son correctos");
-            }
-
-
+            $this->comprobarDatos($nombre, $apellidos, $correo, $telefono);
+        
+            $this->id = $id;
+            $this->nombre = $this->nombre($nombre);
+            $this->apellidos = $this->apellido($apellidos);
+            $this->correo = $this->mail($correo);
+            $this->telefono = $this->phone($telefono);
         }
 
-        private function comprobarDatos($nombre, $apellidos, $correo, $telefono):bool{ // Tratará de comprobar si los datos son correctos
-            $nombreUsuario =  trim($nombre);
-            $apellidoUsuario = trim($apellidos);
-            $emailUsuario =  trim($correo);
-            $phoneUsuario = trim($telefono);
-
-            if((strlen($nombreUsuario) != 0) && (strlen($apellidoUsuario) != 0) && (strpos( $emailUsuario, "@") !== false) && (strlen($phoneUsuario) == 9)){
-                return true;
-            }else{
-                return false;
+        private function comprobarDatos($nombre, $apellidos, $correo, $telefono): void{
+            if (strlen(trim($nombre)) == 0) {
+                throw new InvalidArgumentException("El nombre no puede estar vacío");
+            }
+            if (strpos(trim($correo), "@") === false) {
+                throw new InvalidArgumentException("El correo no es válido");
             }
 
         }
@@ -93,17 +84,6 @@
 
 
     }
-
-
-
-    // $peronsa1 = new Persona("javier", "Delgado", "javier@gmail.com", 432432432);
-
-    // echo $peronsa1->getNombre();
-
-    // $peronsa1->modificarDatos("pablo", "Delgado", "javier@gmail.com", 432432432);
-
-    // echo $peronsa1->getNombre();
-
 
 
 

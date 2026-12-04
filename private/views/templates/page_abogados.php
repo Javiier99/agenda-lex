@@ -38,7 +38,7 @@
         <p class="all-pages-main-section1-div2-div--p1">Nombre Cliente</p>
         <p class="all-pages-main-section1-div2-div--p2">Correo cliente</p>
     </div>
-    <a href="/agenda-lex-main/private/controller/logout.php">
+    <a href="/agenda-lex/private/controlador/logout.php">
         <img src="#" alt="Salir"> <!-- Cerrar la sesión al pinchar en la imagen -->
     </a>    
     

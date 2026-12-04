@@ -9,16 +9,31 @@
 
         private AbogadoModel $modelo;
 
-        public function __construct($modelo){
+        public function __construct(){
             $this->modelo = new AbogadoModel();
 
         }
-        
-        public function registroAbogado(): void{
-            
+
+
+
+        // UN cliente concreto → para el panel de la derecha (2 parámetros)
+        public function obtenerClienteAbogado($idCliente, $idAbogado){
+            return $this->modelo->obtenerClienteAbogado($idCliente, $idAbogado);
         }
 
-       
+        public function obtenerClientesNoTerminados($idAbogado){
+            return $this->modelo->obtenerClientesNoTerminados($idAbogado);
+        }
+
+        public function obtenerTareasAbogado($idAbogado, $idCliente = 0){
+            return $this->modelo->obtenerTareasAbogado($idAbogado, $idCliente);
+        }
+
+        public function obtenerClientesAbogados($idAbogado, $buscar = ''){
+            return $this->modelo->obtenerClientesAbogados($idAbogado, $buscar);
+        }
+
+
 
 
     }

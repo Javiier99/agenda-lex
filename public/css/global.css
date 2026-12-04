@@ -137,7 +137,7 @@ a:hover{
 
 .button-acento{
     background-color: var(--color-dorado-acento);
-    color: var(--color-azul-noche);
+    color: var(--color-blanco);
     border: var(--color-dorado-acento) solid 0.3rem;
     border-radius: 1rem;
     cursor: pointer;
@@ -178,4 +178,30 @@ a:hover{
     padding: 2rem;
     box-shadow: 0 12px 32px rgba(11, 27, 43, 0.1);
     border-radius: 2rem;
+}
+
+
+.boton-activo,
+.boton-terminado {
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+/* Verde: el cliente sigue */
+.boton-activo {
+    background-color: #2e7d32;
+}
+.boton-activo:hover {
+    background-color: #1b5e20;
+}
+
+/* Rojo: el cliente está terminado */
+.boton-terminado {
+    background-color: #c62828;
+}
+.boton-terminado:hover {
+    background-color: #8e0000;
 }

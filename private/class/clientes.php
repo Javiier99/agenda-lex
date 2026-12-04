@@ -49,9 +49,6 @@
             array_push($this->listaTareas, $nuevaTarea);
         }
 
-        public function getVerTodasTareas(){
-            // debe de conectarse a la base de datos y así poder ver todas las tareas que tiene cada cliente
-        }
 
 
 

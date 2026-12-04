@@ -56,3 +56,40 @@ formularioCliente.addEventListener("submit", (e)=>{
 
 
 })
+
+const formularioEditarCliente = document.querySelector(".cliente-popup");
+const verFormulario = document.querySelector(".cliente-editar-button");
+const cerrarPestaña = document.querySelector(".cerrarPopupModificarCliente");
+
+verFormulario.addEventListener("click", ()=>{
+    formularioEditarCliente.classList.toggle("hidden");
+    console.log("Hola");
+})
+cerrarPestaña.addEventListener("click", ()=>{
+    formularioEditarCliente.classList.toggle("hidden");
+    console.log("Hola");
+})
+
+
+
+
+
+const buttonCrearNuevaTarea = document.querySelector(".button-crear-nueva-tarea");
+const formularioNuevaTarea = document.querySelector(".cliente-popup-nuevaTarea");
+const cerrarPestañaNuevaTarea = document.querySelector(".cerrarPopupNuevaTarea");
+
+buttonCrearNuevaTarea.addEventListener("click", ()=>{
+    formularioNuevaTarea.classList.toggle("hidden");
+    console.log("Hola");
+})
+cerrarPestañaNuevaTarea.addEventListener("click", ()=>{
+    formularioNuevaTarea.classList.toggle("hidden");
+    console.log("Hola");
+})
+
+
+
+
+
+
+

@@ -1,6 +1,7 @@
 <?php
-
-
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
     require_once __DIR__ . '/../config/bbdd.php';
 
     class AbogadoModel{
@@ -47,8 +48,7 @@
             $abogado = $stmt->fetch();
 
             if(!$abogado){
-                // "usuario_no_existe";
-                // $noExiste = "El usuario no existe, revisa los datos o registrate";
+                $noExiste = "El usuario no existe, revisa los datos o registrate";
                 return false;
             
 
@@ -71,15 +71,64 @@
             }
 
 
+        }        
+
+        public function obtenerClienteAbogado(int $idCliente, int $idAbogado){
+            $sql = "SELECT * FROM clientes WHERE id_clientes = :idCliente AND id_abogado = :idAbogado";
+            $stmt = $this->bbdd->prepare($sql);
+            $stmt->execute([':idCliente' => $idCliente, ':idAbogado' => $idAbogado]);
+            return $stmt->fetch();   // una sola fila, o false si no existe
+        }
+
+        public function eliminarClienteAbogado(int $idcliente){
+            
+        }
+
+        public function obtenerClientesNoTerminados(int $idAbogado){
+            $sql = "SELECT * FROM clientes WHERE id_abogado = :idAbogado AND terminado_clientes = 0";
+            $stmt = $this->bbdd->prepare($sql);
+            $stmt->execute([':idAbogado' => $idAbogado]);
+            return $stmt->fetchAll();
+        }
+
+        public function obtenerTareasAbogado(int $idAbogado, int $idCliente = 0){
+            $sql = "SELECT tareas.*, clientes.nombre_cliente, clientes.terminado_clientes
+                    FROM tareas
+                    JOIN clientes ON tareas.id_cliente = clientes.id_clientes
+                    WHERE clientes.id_abogado = :idAbogado";
+            $parametros = [':idAbogado' => $idAbogado];
+        
+            // Si se ha elegido un cliente en el filtro, solo sus tareas
+            if ($idCliente > 0) {
+                $sql .= " AND tareas.id_cliente = :idCliente";
+                $parametros[':idCliente'] = $idCliente;
+            }
+        
+            $sql .= " ORDER BY tareas.fecha_tareas";
+        
+            $stmt = $this->bbdd->prepare($sql);
+            $stmt->execute($parametros);
+            return $stmt->fetchAll();
+        }
+
+        // Buscador de abogados
+        public function obtenerClientesAbogados(int $idAbogado, string $buscar = ''){
+            $sql = "SELECT * FROM clientes WHERE id_abogado = :idAbogado";
+            $parametros = [':idAbogado' => $idAbogado];
+        
+            // Si se ha escrito algo en el buscador, filtramos por nombre o apellidos
+            if ($buscar !== '') {
+                $sql .= " AND (nombre_cliente LIKE :buscarNombre OR apellidos_clientes LIKE :buscarApellidos)";
+                $parametros[':buscarNombre']    = '%' . $buscar . '%';
+                $parametros[':buscarApellidos'] = '%' . $buscar . '%';
+            }
+        
+            $stmt = $this->bbdd->prepare($sql);
+            $stmt->execute($parametros);
+            return $stmt->fetchAll();
         }
 
     }
-
-
-
-
-
-
 
 
 
