@@ -189,6 +189,8 @@
 
     </main>
 
+    <!-- Seccion para crear nuevo cliente -->
+
     <section class="dashboard-popup-nuevaTarea hidden">
         <div class="dashboard-popup-nuevaTarea-div">
             <form action="/agenda-lex/private/controlador/cliente_controller.php" method="POST" class="popupCliente-div-form background">

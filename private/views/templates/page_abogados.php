@@ -1,3 +1,4 @@
+
 <div class="all-pages-main-section1-div1">
     <div class="all-pages-main-section1-div1-div1">
         <div class="all-pages-main-section1-div1-div1-div">
@@ -31,12 +32,20 @@
                 <p class="all-pages-main-section1-div1-div2-a-div--p">Tareas</p>
             </div>
         </a>
+        <a href="../../../public/pages/private/perfil-abogado.php" class="all-pages-main-section1-div1-div2-a">
+            <div class="all-pages-main-section1-div1-div2-a-div">
+                <div class="all-pages-main-section1-div1-div2-a-div-div">
+                    <img src="#" alt="img">
+                </div>
+                <p class="all-pages-main-section1-div1-div2-a-div--p">Perfil Personal</p>
+            </div>
+        </a>
     </div>
 </div>
 <div class="all-pages-main-section1-div2">
     <div class="all-pages-main-section1-div2-div">
-        <p class="all-pages-main-section1-div2-div--p1">Nombre Cliente</p>
-        <p class="all-pages-main-section1-div2-div--p2">Correo cliente</p>
+        <p class="all-pages-main-section1-div2-div--p1"><?php echo "{$objetoAbogado->getNombre()} {$objetoAbogado->getApellidos()}"; ?></p>
+        <p class="all-pages-main-section1-div2-div--p2"><?php echo "{$objetoAbogado->getCorreo()}"; ?></p>
     </div>
     <a href="/agenda-lex/private/controlador/logout.php">
         <img src="#" alt="Salir"> <!-- Cerrar la sesión al pinchar en la imagen -->

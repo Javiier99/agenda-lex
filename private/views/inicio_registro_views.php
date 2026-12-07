@@ -63,7 +63,7 @@
                         </div>
                         <button type="submit" class="button-primario">Entrar al DashBoard</button>
                         <div class="index-main-section1-div2-div-form-div3">
-                            <a href="">¿Has olvidado la contraseña?</a>
+                            <a href="/agenda-lex/public/pages/public/recuperar-password.php">¿Has olvidado la contraseña?</a>
                             <a href="#" class="index-main-section1-div2-div-form-div3--registrarse-iniciar-sesion">Registrarse</a>
                             <p class="error"> <?php if(isset($errorUsuario)){echo $errorUsuario; } ?> </p>
                         </div>

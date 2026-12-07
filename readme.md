@@ -289,11 +289,11 @@ agenda-lex/
 - [x] Conexión a MySQL con PDO y credenciales en `.env`
 - [x] Registro de abogados con comprobación de correo duplicado
 - [x] Inicio de sesión y sesiones PHP
-- [ ] Panel principal con resumen de clientes y tareas
-- [ ] Gestión de clientes: alta, edición, búsqueda y borrado
-- [ ] Gestión de tareas: crear, completar y filtrar por fecha límite
+- [x] Panel principal con resumen de clientes y tareas
+- [x] Gestión de clientes: alta, edición, búsqueda y borrado
+- [x] Gestión de tareas: crear, completar y filtrar por fecha límite
 - [ ] Recuperación de contraseña
-- [ ] Contraseñas cifradas con `password_hash()` y `password_verify()`
+- [x] Contraseñas cifradas con `password_hash()` y `password_verify()`
 
 ---
 

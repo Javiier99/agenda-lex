@@ -19,7 +19,7 @@ html{
 
 :root{
     /* Colores */
-    --color-azul-noche :  #0B1B2B; /* Menú lateral, login, tarjeta destacada */
+    --color-azul-noche :  #0B1B2B; /* Menú lateral, login, tarjeta destacada  */
     --color-azul-profundo :  #16324F; /* Ítem activo y hover sobre oscuro */
     --color-azul-primario :  #1E4F8C ; /* Botones, enlaces, serie «Ventas» */
     --color-azul-primario-hover :  #173E70 ; /* Botones, enlaces, serie «Ventas» */

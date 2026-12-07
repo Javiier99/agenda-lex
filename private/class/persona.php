@@ -56,6 +56,7 @@
 
 
         // Obtener los nombres impresos
+        public function getId(): string { return $this->id; }
         public function getNombre(): string { return $this->nombre; }
         public function getApellidos(): string { return $this->apellidos; }
         public function getCorreo(): string { return $this->correo; }

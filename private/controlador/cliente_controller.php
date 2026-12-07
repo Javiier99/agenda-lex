@@ -25,14 +25,13 @@
         
     }
 
-   
 
     if(isset($_SESSION['iniciada']) && $_SESSION['iniciada'] == true){
-      
+
 
         if($_SERVER['REQUEST_METHOD'] == "POST"){
-           
-            $accion    = $_POST['accion'] ?? 'crear';
+
+            $accion = $_POST['accion'] ?? 'crear';
             $idAbogado = (int) $_SESSION['id_abogado'];
 
             if ($accion === 'completar') {
@@ -56,12 +55,12 @@
                     // Validamos igual que al crear: si algo está mal, lanza la excepción
                     $cliente = new Cliente(
                         $idCliente,
-                        trim($_POST['clienteNombre']   ?? ''),
+                        trim($_POST['clienteNombre'] ?? ''),
                         trim($_POST['clienteApellido'] ?? ''),
-                        trim($_POST['clienteCorreo']   ?? ''),
+                        trim($_POST['clienteCorreo'] ?? ''),
                         trim($_POST['clienteTelefono'] ?? ''),
-                        trim($_POST['clienteEmpresa']  ?? ''),
-                        trim($_POST['clienteDniNif']   ?? '')
+                        trim($_POST['clienteEmpresa'] ?? ''),
+                        trim($_POST['clienteDniNif'] ?? '')
                     );
             
                     $modeloCliente = new ClienteModel();

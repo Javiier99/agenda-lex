@@ -51,12 +51,12 @@
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-        $accion    = $_POST['accion'] ?? '';
+        $accion = $_POST['accion'] ?? '';
         $idAbogado = (int) $_SESSION['id_abogado'];
     
         if ($accion === 'completar') {
 
-            $idTarea   = (int) ($_POST['idTarea'] ?? 0);
+            $idTarea = (int) ($_POST['idTarea'] ?? 0);
             $terminado = ($_POST['terminado'] ?? '0') === '1' ? 1 : 0;
         
             $tareaModel = new TareasModel();
@@ -77,10 +77,10 @@
         
             $controlador = new RegistroTareas();
         
-            $tituloTarea         = trim($_POST['tituloTarea']);
+            $tituloTarea = trim($_POST['tituloTarea']);
             $clienteSeleccionado = trim($_POST['clienteSeleccionado']);
-            $fechaFinTarea       = trim($_POST['fechaFinTarea']);
-            $descripcionTarea    = trim($_POST['descripcionTarea']);
+            $fechaFinTarea = trim($_POST['fechaFinTarea']);
+            $descripcionTarea = trim($_POST['descripcionTarea']);
         
             $controlador->registroTarea($tituloTarea, $clienteSeleccionado, $fechaFinTarea, $descripcionTarea);
         
@@ -91,9 +91,6 @@
             $idCliente = (int) ($_POST['clienteSeleccionado'] ?? 0);
             volverAPagina();
         }
-    
-
-        
 
     }
     
