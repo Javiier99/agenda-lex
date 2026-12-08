@@ -3,8 +3,8 @@
     unset($_SESSION['intento_inicio_sesion'], $_SESSION['accion_usuario']);
     if(!empty($_SESSION['iniciada'])){
         // * Ocultado por el momento hasta terminar toda la página
-        // header('Location: /agenda-lex/public/pages/private/dashboard.php');
-        // exit();
+        header('Location: /agenda-lex/public/pages/private/dashboard.php');
+        exit();
 
     }
 
@@ -18,7 +18,7 @@
         $texto = $_GET['resultado'];
     }
 
-
+    
 
     
 

@@ -29,7 +29,7 @@
                 <div class="dashboard-main-section2-div2">
                     <div class="dashboard-main-section2-div2-div">
                         <div class="dashboard-main-section2-div2-div-div1">
-                            <img src="#" alt="img">
+                            <img class="imganes-dashboard" src="../../src/img/person.png" alt="img">
                         </div>
                         <div class="dashboard-main-section2-div2-div-div2">
                             <p>Clientes</p>
@@ -38,7 +38,7 @@
                     </div>
                     <div class="dashboard-main-section2-div2-div">
                         <div class="dashboard-main-section2-div2-div-div1">
-                            <img src="#" alt="img">
+                            <img class="imganes-dashboard" src="../../src/img/calendar.png" alt="img">
                         </div>
                         <div class="dashboard-main-section2-div2-div-div2">
                             <p>Tareas para Hoy</p>
@@ -47,7 +47,7 @@
                     </div>
                     <div class="dashboard-main-section2-div2-div">
                         <div class="dashboard-main-section2-div2-div-div1">
-                            <img src="#" alt="img">
+                            <img class="imganes-dashboard" src="../../src/img/pendienteCalendar.png" alt="img">
                         </div>
                         <div class="dashboard-main-section2-div2-div-div2">
                             <p>Pendientes</p>
@@ -56,7 +56,7 @@
                     </div>
                     <div class="dashboard-main-section2-div2-div">
                         <div class="dashboard-main-section2-div2-div-div1">
-                            <img src="#" alt="img">
+                            <img class="imganes-dashboard" src="../../src/img/vencidaCalendar.png" alt="img">
                         </div>
                         <div class="dashboard-main-section2-div2-div-div2">
                             <p>Vencidas</p>
@@ -103,7 +103,7 @@
                                                 <?= htmlspecialchars($tarea['nombre_cliente']) ?>
                                             </p>
                                             <p class="dashboard-main-section2-div3-div1-div2-div-div-div--fondo dashboard-main-section2-div3-div1-div2-div-div-div--fecha">
-                                                <img src="#" alt="img"> <?= date('d-m-Y', strtotime($tarea['fecha_tareas'])) ?>
+                                                <img class="imganes" src="../../src/img/calendar.png" alt="img"> <?= date('d-m-Y', strtotime($tarea['fecha_tareas'])) ?>
                                             </p>
                                             <p class="dashboard-main-section2-div3-div1-div2-div-div-div--fondo <?= $terminada ? 'dashboard-main-section2-div3-div1-div2-div-div-div--completada' : 'dashboard-main-section2-div3-div1-div2-div-div-div--pendiente' ?>">
                                                 <?= $terminada ? 'Completada' : 'Pendiente' ?>
@@ -121,7 +121,7 @@
                                 <h2>Clientes</h2>
                                 <p>Ordenados por clientes</p>
                             </div>
-                            <a href="./clientes.php">Ver todas los clientes ></a>
+                            <a href="./clientes.php">Ver todos los clientes ></a>
                         </div>
                         
                         <div class="dashboard-main-section2-div3-div2-div2">

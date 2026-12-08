@@ -330,7 +330,7 @@
     height: 5rem;
     width: 5rem;
     border-radius: 1rem;
-    background-color: aqua;
+    background-color: var(--color-fondo);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -449,6 +449,9 @@
 .dashboard-main-section2-div3-div1-div2-div-div-div--fondo, .estado-taera{
     padding: 0.4rem 0.8rem;
     border-radius: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .dashboard-main-section2-div3-div1-div2-div-div-div--nombre{
@@ -821,3 +824,26 @@
 .recuperar_password-main-section--a, .recuperar_password-main-section--p{
     text-align: center;
 }
+
+.imganes{
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+
+}
+
+.imganes-dashboard{
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.basura-task{
+    width: 4rem;
+    height: 4rem;
+    background-color: red;
+    border: 0px;
+    border-radius: 2rem;
+    cursor: pointer;
+}
+

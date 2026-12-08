@@ -13,7 +13,7 @@
 
         require_once __DIR__ . '/../../../private/controlador/update_recuperar_password_controller.php';
         
-        if($resultadoTokensID == false){
+        if($resultadoIDAbogado == false){
             header('Location: /agenda-lex/public/pages/public/index.php');
             exit();
         }

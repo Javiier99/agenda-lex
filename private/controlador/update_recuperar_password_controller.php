@@ -6,21 +6,18 @@
     
     $abogado = new AbogadoModel();
     $tokens = $_POST['tokens'] ?? $_GET['tokens'] ?? '';
-    $resultadoTokensID = $abogado->comprobarHashReestablecimientoPassword($tokens); // Rarisimo, si no está literalmente el programa no funciona
+    $resultadoIDAbogado = $abogado->comprobarHashReestablecimientoPassword($tokens);
     
 
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
     
-        $resultadoTokensID = $abogado->comprobarHashReestablecimientoPassword($tokens);
+        $resultadoIDAbogado = $abogado->comprobarHashReestablecimientoPassword($tokens);
 
-        
-
-        if(!$resultadoTokensID){
+        if(!$resultadoIDAbogado){
             header('Location: /agenda-lex/public/pages/public/index.php');
             exit();
         }
     
-
         try{
             $password = (string) trim($_POST['password']);
             $ComprobarPassword = (string) trim($_POST['ComprobarPassword']);
@@ -40,9 +37,22 @@
                 
             }
 
-            $reestablecidoPassword = $abogado->reestablecerPassword($resultadoTokensID, $password);
-            header('Location: /agenda-lex/public/pages/private/inicio_registro.php');
-            exit();
+            $reestablecidoPassword = $abogado->reestablecerPassword($resultadoIDAbogado, $password);
+
+            if($reestablecidoPassword == true){
+                $resultado = "La contraseña ha sido cambiada con exito";
+                $urlResultado = urlencode($resultado);
+                header("Location: /agenda-lex/public/pages/private/inicio_registro.php?password={$urlResultado}");
+                exit();
+            }else{
+                $email = urlencode($mail);
+                $tokensLink = urlencode($tokens);
+                $mensaje = "Ha ocurrido un error vuelve a reestablecer la contraseña";
+                $mensajeUrlDecode = urlencode($mensaje);
+                header("Location: /agenda-lex/public/pages/public/update_recuperar_password.php?mail={$email}&tokens={$tokensLink}&error={$mensajeUrlDecode}");
+                exit();
+            }
+            
             
 
             

@@ -292,7 +292,7 @@ agenda-lex/
 - [x] Panel principal con resumen de clientes y tareas
 - [x] Gestión de clientes: alta, edición, búsqueda y borrado
 - [x] Gestión de tareas: crear, completar y filtrar por fecha límite
-- [ ] Recuperación de contraseña
+- [x] Recuperación de contraseña
 - [x] Contraseñas cifradas con `password_hash()` y `password_verify()`
 
 ---

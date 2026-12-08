@@ -26,7 +26,7 @@
                 <input type="hidden" name="tokens" value="<?= htmlspecialchars($tokens) ?>">
                 <input type="hidden" name="mail" value=" <?php echo $emailRecuperarContraseña; ?>">
             </form>
-            <p><?php if(isset($_GET['error'])){ echo $_GET['error']; } ?></p>
+            <p class="recuperar_password-main-section--p"><?php if(isset($_GET['error'])){ echo $_GET['error']; } ?></p>
 
         </section>
     </main>

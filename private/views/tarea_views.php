@@ -87,7 +87,7 @@
                         <?php if (empty($listaTareas)): ?>
                             <p>No hay tareas.</p>
                         <?php endif; ?>
-
+                        <?php $contador = 0; ?>
                         <?php foreach ($listaTareas as $tarea): ?>
                             <?php
                                 // Estado de la tarea
@@ -98,8 +98,9 @@
                                 } else {
                                     $estado = 'Pendiente';
                                 }
+                                $contador++
                             ?>
-                            <?php  if( $tarea['terminado_clientes'] == 0 ): ?>
+                            <?php  if( $tarea['terminado_clientes'] == 0 && $contador <= 3): ?>
                             <form action="/agenda-lex/private/controlador/tarea_controller.php" method="POST" class="pageTask-div-div2-div2-form">
                                 <input type="hidden" name="accion" value="completar">
                                 <input type="hidden" name="idTarea" value="<?= $tarea['id_tareas'] ?>">
@@ -120,14 +121,14 @@
                                         <p><?= htmlspecialchars($tarea['descripcion_tareas']) ?></p>
                                         <div class="pageTask-div-div2-div2-form-div-div2-div">
                                             <p><?= htmlspecialchars($tarea['nombre_cliente']) ?></p>
-                                            <p><?= $estado ?></p>
+                                            <p class="estado-taera <?= strtolower($estado) ?>"><?= $estado ?></p>
                                         </div>
                                     </div>
                                 </div>
                                 <div>
-                                    <button type="submit" name="accion" value="borrar"
+                                    <button type="submit" name="accion" class="basura-task" value="borrar"
                                             onclick="return confirm('¿Seguro que quieres borrar esta tarea?')">
-                                        <img src="#" alt="Basura Borrar">
+                                        <img class="imganes " src="../../src/img/papelera-blanca.png" alt="Basura Borrar">
                                     </button>
                                 </div>
                             </form>

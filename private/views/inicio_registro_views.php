@@ -14,7 +14,7 @@
             <div class="index-main-section1-div1">
                 <div class="index-main-section1-div1-div1">
                     <div class="index-main-section1-div1-div1-div">
-                        <img src="#" alt="Ca">
+                        <img class="imganes" src="../../src/img/balanza.png" alt="Ca">
                     </div>
                     <h2 class="index-main-section1-div1-div1--h2">DashBoard Abogados</h2>
                 </div>
@@ -25,25 +25,25 @@
                     <div class="index-main-section1-div1-div2-div">
                         <div class="index-main-section1-div1-div2-div-div">
                             <div class="index-main-section1-div1-div2-div-div-div">
-                                <img src="#" alt="ca">
+                                <img class="imganes" src="../../src/img/person.png" alt="ca">
                             </div>
                             <p class="index-main-section1-div1-div2-div--p">Clientes centralizados: fichas, contacto e historial siempre a mano</p>
                         </div>
                         <div class="index-main-section1-div1-div2-div-div">
                             <div class="index-main-section1-div1-div2-div-div-div">
-                                <img src="#" alt="ca">
+                                <img class="imganes" src="../../src/img/check.png" alt="ca">
                             </div>
                             <p class="index-main-section1-div1-div2-div--p">Tareas bajo control: plazos, vencimientos y prioridades de un vistazo</p>
                         </div>
                         <div class="index-main-section1-div1-div2-div-div">
                             <div class="index-main-section1-div1-div2-div-div-div">
-                                <img src="#" alt="ca">
+                                <img class="imganes" src="../../src/img/arrow.png" alt="ca">
                             </div>
                             <p class="index-main-section1-div1-div2-div--p">Trabajo organizado: filtra y encuentra cualquier asunto en segundos</p>
                         </div>
                     </div>
                 </div>
-                <img src="#" alt="">
+                <div></div>
                 
             </div>
             <div class="index-main-section1-div2">
@@ -55,7 +55,7 @@
                     <form action="../../../private/controlador/inicio_registro_controller.php" method="POST" class="index-main-section1-div2-div-form">
                         <div class="index-main-section1-div2-div-form-div1">
                             <label for="email">Correo Electrónico</label>
-                            <input type="email" id="email" required name="email-inicio-sesion" value="<?php echo $correoUsuario; ?>">
+                            <input type="email" id="email" required name="email-inicio-sesion" value="<?php if(isset($correoUsuario)){ echo $correoUsuario; } ?>">
                         </div>
                         <div class="index-main-section1-div2-div-form-div2">
                             <label for="pasword">Contraseña</label>
@@ -66,6 +66,7 @@
                             <a href="/agenda-lex/public/pages/public/recuperar-password.php">¿Has olvidado la contraseña?</a>
                             <a href="#" class="index-main-section1-div2-div-form-div3--registrarse-iniciar-sesion">Registrarse</a>
                             <p class="error"> <?php if(isset($errorUsuario)){echo $errorUsuario; } ?> </p>
+                            <p> <?php if(isset($_GET['password'])){ echo $_GET['password'];} ?> </p>
                         </div>
                     </form>
                 </div>
@@ -119,7 +120,7 @@
             <div class="index-main-section2-div2">
                 <div class="index-main-section2-div2-div1">
                     <div class="index-main-section2-div2-div1-div">
-                        <img src="#" alt="cs">
+                        <img class="imganes" src="../../src/img/balanza.png" alt="cs">
                     </div>
                     
                     <h2 class="index-main-section2-div2-div1-div--h2">Dashboard Abogados</h2>
@@ -131,25 +132,25 @@
                     <div class="index-main-section2-div2-div-div">
                         <div class="index-main-section2-div2-div-div-div">
                             <div class="index-main-section2-div2-div-div-div-div">
-                                <img src="#" alt="cs">
+                                <img class="imganes" src="../../src/img/person.png" alt="cs">
                             </div>
                             <p class="index-main-section2-div2-div-div--p">Clientes centralizados: fichas, contacto e historial siempre a mano</p>
                         </div>
                         <div class="index-main-section2-div2-div-div-div">
                             <div class="index-main-section2-div2-div-div-div-div">
-                                <img src="#" alt="cs">
+                                <img class="imganes" src="../../src/img/check.png" alt="cs">
                             </div>
                             <p class="index-main-section2-div2-div-div--p">Plazos bajo control: vencimientos y prioridades de un vistazo</p>
                         </div>
                         <div class="index-main-section2-div2-div-div-div">
                             <div class="index-main-section2-div2-div-div-div-div">
-                                <img src="#" alt="cs">
+                                <img class="imganes" src="../../src/img/arrow.png" alt="cs">
                             </div>
                             <p class="index-main-section2-div2-div-div--p">Expedientes ordenados: encuentra cualquier asunto en segundos</p>
                         </div>
                     </div>
                 </div>
-                <img src="#" alt="">
+                <div></div>
 
             </div>
         </section>

@@ -352,8 +352,27 @@
 
         }
 
-        public function reestablecerPassword($resultadoTokensID, $password){
+        public function reestablecerPassword($resultadoIDAbogado, $password){
             
+            $hashPassword = password_hash($password, PASSWORD_DEFAULT);
+
+            $sql = "UPDATE abogados SET password_abogados = :passwordBBD WHERE id_abogados = :id";
+            
+            try {
+                $stmt =  $this->bbdd->prepare($sql);
+                $stmt->execute([
+                    ':passwordBBD' => $hashPassword,
+                    ':id'   => $resultadoIDAbogado
+                ]);
+                
+                return true;
+                
+            } catch (PDOException $e) {
+                die("Error al actualizar: " . $e->getMessage());
+            }
+
+
+
         }
 
 
