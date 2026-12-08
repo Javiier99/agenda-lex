@@ -17,7 +17,7 @@
         public function registroClienteModel(string $nombreCliente, string $apellidoCliente, string $correoCliente, string $telefonoClientes, string $dniNifCliente, string $empresaCliente, int $idAbogado){
 
             try{
-                $sql = "INSERT INTO clientes (nombre_cliente, apellidos_clientes, correo_clientes, telefono_clientes, empresa_clientes, dni_nif_clientes, id_abogado) VALUES (:nombreCliente, :apellidoCliente, :correoCliente, :telefonoCliente, :dniNifCliente, :empresaCliente, :idAbogado)";
+                $sql = "INSERT INTO clientes (nombre_cliente, apellidos_clientes, correo_clientes, telefono_clientes, empresa_clientes, dni_nif_clientes, id_abogado) VALUES (:nombreCliente, :apellidoCliente, :correoCliente, :telefonoCliente, :empresaCliente, :dniNifCliente, :idAbogado)";
                 
                 try {
                     $stmt = $this->bbdd->prepare($sql);

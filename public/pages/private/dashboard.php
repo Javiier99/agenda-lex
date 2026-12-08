@@ -2,7 +2,7 @@
 
     session_start();
 
-    if(isset($_SESSION['iniciada']) || $_SESSION['iniciada'] == true){
+    if(isset($_SESSION['iniciada']) && $_SESSION['iniciada'] == true){
 
         $sesionIniciada = $_SESSION['iniciada'];
         $idAbogado = $_SESSION['id_abogado'];

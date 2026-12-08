@@ -2,8 +2,14 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+
+    if (empty($_SESSION['iniciada']) || empty($_SESSION['id_abogado'])) {
+        header('Location: /agenda-lex/public/pages/private/inicio_registro.php');
+        exit();
+    }
     
     require_once __DIR__ . '/../models/tarea_model.php';
+    require_once __DIR__ . '/../models/abogado_model.php';
     
     class RegistroTareas{
 
@@ -81,6 +87,11 @@
             $clienteSeleccionado = trim($_POST['clienteSeleccionado']);
             $fechaFinTarea = trim($_POST['fechaFinTarea']);
             $descripcionTarea = trim($_POST['descripcionTarea']);
+
+            $abogadoModel = new AbogadoModel();
+            if (!$abogadoModel->obtenerClienteAbogado((int) $clienteSeleccionado, $idAbogado)) {
+                volverAPagina();
+            }
         
             $controlador->registroTarea($tituloTarea, $clienteSeleccionado, $fechaFinTarea, $descripcionTarea);
         
